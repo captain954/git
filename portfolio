@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Prabakaran - Entry-level Data Analyst | SQL, Python, Power BI, Tableau, Snowflake, AWS">
+    <title>Prabakaran | Data Analyst</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --dark-bg: #0f172a;
+            --dark-secondary: #1e293b;
+            --dark-tertiary: #334155;
+            --border-color: #334155;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+            --portfolio-primary: #14b8a6;
+            --portfolio-primary-dark: #0d9488;
+            --portfolio-accent: #2dd4bf;
+            --portfolio-card-bg: #1e293b;
+            --portfolio-border: #334155;
+            --portfolio-text: #f1f5f9;
+            --portfolio-text-muted: #94a3b8;
+        }
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--dark-bg);
+            color: var(--portfolio-text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .navbar {
+            background: var(--dark-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+        .nav-brand h1 {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--portfolio-primary), var(--portfolio-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .nav-menu a {
+            color: var(--portfolio-text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-menu a:hover { color: var(--portfolio-primary); }
+        .hero {
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            padding: 6rem 0;
+            overflow: hidden;
+        }
+        .portfolio-hero-bg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(20,184,166,0.15), transparent),
+                linear-gradient(180deg, transparent 0%, #0f172a 100%);
+            pointer-events: none;
+        }
+        .hero-content {
+            position: relative;
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        .hero-badge {
+            display: inline-block;
+            padding: 0.35rem 1rem;
+            background: rgba(20,184,166,0.15);
+            border: 1px solid rgba(20,184,166,0.4);
+            border-radius: 100px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--portfolio-primary);
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.05em;
+        }
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--portfolio-text), var(--portfolio-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--portfolio-text-muted);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: inherit;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--portfolio-primary), var(--portfolio-primary-dark));
+            color: white;
+            box-shadow: var(--shadow);
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--portfolio-accent), var(--portfolio-primary));
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        .btn-secondary {
+            background: var(--dark-tertiary);
+            color: var(--portfolio-text);
+            border: 1px solid var(--portfolio-border);
+        }
+        .btn-secondary:hover { background: var(--portfolio-border); }
+        .hero-links { font-size: 0.95rem; color: var(--portfolio-text-muted); }
+        .social-link { color: var(--portfolio-accent); text-decoration: none; transition: color 0.2s; }
+        .social-link:hover { color: var(--portfolio-primary); }
+        .separator { margin: 0 0.5rem; opacity: 0.6; }
+        .portfolio-section { padding: 4rem 0; }
+        .portfolio-section-alt { background: rgba(15,23,42,0.5); }
+        .portfolio-section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--portfolio-text);
+        }
+        .card {
+            background: var(--portfolio-card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--portfolio-border);
+            margin-bottom: 1rem;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        .portfolio-about-card { max-width: 720px; }
+        .portfolio-about-text {
+            color: var(--portfolio-text-muted);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        .portfolio-about-text:last-child { margin-bottom: 0; }
+        .portfolio-about-text strong { color: var(--portfolio-accent); }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+        .skill-card { padding: 1.75rem; }
+        .skill-card:hover { border-color: rgba(20,184,166,0.4); }
+        .skill-icon { font-size: 2rem; display: block; margin-bottom: 0.75rem; }
+        .skill-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--portfolio-text); }
+        .skill-card p { font-size: 0.9rem; color: var(--portfolio-text-muted); line-height: 1.5; }
+        .skills-subtitle { font-size: 1rem; font-weight: 600; color: var(--portfolio-text-muted); margin-bottom: 0.75rem; }
+        .badge-group { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+        .portfolio-badge {
+            padding: 0.35rem 0.85rem;
+            background: rgba(20,184,166,0.15);
+            border: 1px solid rgba(20,184,166,0.3);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: var(--portfolio-accent);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .portfolio-badge.soft {
+            background: rgba(148,163,184,0.1);
+            border-color: rgba(148,163,184,0.25);
+            color: var(--portfolio-text-muted);
+        }
+        .portfolio-exp-card { max-width: 640px; }
+        .exp-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1rem; margin-bottom: 1rem; }
+        .exp-header h3 { font-size: 1.25rem; font-weight: 600; color: var(--portfolio-text); }
+        .exp-company { color: var(--portfolio-primary); font-weight: 500; }
+        .exp-date { color: var(--portfolio-text-muted); font-size: 0.9rem; margin-left: auto; }
+        .exp-list { list-style: none; padding: 0; }
+        .exp-list li {
+            position: relative;
+            padding-left: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--portfolio-text-muted);
+            line-height: 1.6;
+        }
+        .exp-list li::before { content: "→"; position: absolute; left: 0; color: var(--portfolio-primary); font-weight: 600; }
+        .projects-grid { display: grid; gap: 1.5rem; }
+        .portfolio-project-card { padding: 2rem; }
+        .project-header { margin-bottom: 1.25rem; }
+        .project-header h3 { font-size: 1.25rem; font-weight: 600; color: var(--portfolio-text); margin-bottom: 0.75rem; }
+        .project-tech { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .tech-tag {
+            padding: 0.25rem 0.6rem;
+            background: rgba(20,184,166,0.12);
+            border-radius: 4px;
+            font-size: 0.8rem;
+            color: var(--portfolio-accent);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .project-list { list-style: none; padding: 0; }
+        .project-list li {
+            position: relative;
+            padding-left: 1.25rem;
+            margin-bottom: 0.6rem;
+            color: var(--portfolio-text-muted);
+            line-height: 1.6;
+        }
+        .project-list li::before { content: "•"; position: absolute; left: 0; color: var(--portfolio-primary); }
+        .edu-certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .portfolio-edu-card h3, .portfolio-cert-card h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--portfolio-text); }
+        .edu-field { color: var(--portfolio-primary); font-weight: 500; margin-bottom: 0.25rem; }
+        .edu-school, .edu-year { color: var(--portfolio-text-muted); font-size: 0.95rem; }
+        .cert-list { list-style: none; padding: 0; }
+        .cert-list li { padding-left: 1rem; margin-bottom: 0.5rem; color: var(--portfolio-text-muted); line-height: 1.5; position: relative; }
+        .cert-list li::before { content: "✓"; position: absolute; left: 0; color: var(--portfolio-primary); }
+        .portfolio-contact { padding-bottom: 4rem; }
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+        .contact-card {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .contact-card:hover { border-color: rgba(20,184,166,0.4); transform: translateY(-4px); }
+        .contact-icon { font-size: 2.5rem; display: block; margin-bottom: 1rem; }
+        .contact-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--portfolio-text); }
+        .contact-card p { font-size: 0.95rem; color: var(--portfolio-text-muted); }
+        .portfolio-footer { padding: 2rem; text-align: center; border-top: 1px solid var(--portfolio-border); }
+        .portfolio-footer p { color: var(--portfolio-text-muted); font-size: 0.9rem; }
+        .portfolio-nav { position: relative; }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            width: 40px;
+            height: 40px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+        .hamburger span { display: block; width: 24px; height: 2px; background: var(--portfolio-text-muted); transition: all 0.3s; }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+        .skill-card.visible, .portfolio-project-card.visible, .portfolio-exp-card.visible,
+        .portfolio-edu-card.visible, .portfolio-cert-card.visible, .contact-card.visible {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .portfolio-nav .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--portfolio-card-bg);
+                flex-direction: column;
+                padding: 1rem;
+                border-top: 1px solid var(--portfolio-border);
+            }
+            .portfolio-nav .nav-menu.active { display: flex; }
+            .hero { min-height: auto; padding: 4rem 0; }
+            .hero-cta { flex-direction: column; }
+            .hero-cta .btn { width: 100%; justify-content: center; }
+            .exp-header { flex-direction: column; align-items: flex-start; }
+            .exp-date { margin-left: 0; }
+            .skills-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar portfolio-nav">
+        <div class="container">
+            <div class="nav-brand"><h1>PK</h1></div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="portfolio-hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-badge">Data Analyst</span>
+                <h1 class="hero-title">Prabakaran</h1>
+                <p class="hero-subtitle">Entry-level Data Analyst with hands-on experience in SaaS analytics, cloud cost optimization, and customer retention metrics. Turning data into actionable insights.</p>
+                <div class="hero-cta">
+                    <a href="#contact" class="btn btn-primary">Get in Touch</a>
+                    <a href="mailto:pkanalyst234@gmail.com" class="btn btn-secondary">pkanalyst234@gmail.com</a>
+                </div>
+                <div class="hero-links">
+                    <a href="https://www.linkedin.com/in/" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn">LinkedIn</a>
+                    <span class="separator">•</span>
+                    <a href="tel:+918015266104" class="social-link">+91 8015266104</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="portfolio-section">
+        <div class="container">
+            <h2 class="portfolio-section-title">About Me</h2>
+            <div class="card portfolio-about-card">
+                <p class="portfolio-about-text">Entry-level Data Analyst with hands-on experience analyzing <strong>SaaS subscription lifecycle data</strong>, <strong>cloud cost drivers</strong>, and <strong>customer retention metrics</strong>. Proficient in SQL, Python, Power BI, Tableau, Snowflake, and AWS, with foundational knowledge of ETL, data modeling, and warehousing concepts.</p>
+                <p class="portfolio-about-text">I bring strong analytical skills and a passion for transforming raw data into strategic insights that drive business decisions.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="portfolio-section portfolio-section-alt">
+        <div class="container">
+            <h2 class="portfolio-section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="card skill-card"><span class="skill-icon">🗄️</span><h3>Databases</h3><p>SQL — joins, CTEs, window functions, optimization</p></div>
+                <div class="card skill-card"><span class="skill-icon">🐍</span><h3>Python & AI</h3><p>NumPy, Pandas, Pydantic — data validation & analysis</p></div>
+                <div class="card skill-card"><span class="skill-icon">📊</span><h3>Data Visualization</h3><p>Power BI, Tableau — dashboards, KPI reporting, cohort analysis</p></div>
+                <div class="card skill-card"><span class="skill-icon">❄️</span><h3>Data Warehousing</h3><p>Snowflake, dimensional modeling, Star/Snowflake schemas</p></div>
+                <div class="card skill-card"><span class="skill-icon">☁️</span><h3>Cloud & Platforms</h3><p>AWS — S3, compute fundamentals, cost & usage analysis</p></div>
+                <div class="card skill-card"><span class="skill-icon">🔄</span><h3>ETL & Integration</h3><p>Data extraction, transformation workflows, automation, data quality validation</p></div>
+            </div>
+            <h3 class="skills-subtitle">Business & Domain Analytics</h3>
+            <div class="badge-group">
+                <span class="portfolio-badge">SaaS KPIs (MRR, ARPU, CLV, churn)</span>
+                <span class="portfolio-badge">Financial metrics</span>
+                <span class="portfolio-badge">Revenue retention</span>
+                <span class="portfolio-badge">Anomaly detection</span>
+            </div>
+            <h3 class="skills-subtitle">Soft Skills</h3>
+            <div class="badge-group">
+                <span class="portfolio-badge soft">Analytical thinking</span>
+                <span class="portfolio-badge soft">Problem solving</span>
+                <span class="portfolio-badge soft">Data-driven communication</span>
+                <span class="portfolio-badge soft">Stakeholder collaboration</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="portfolio-section">
+        <div class="container">
+            <h2 class="portfolio-section-title">Experience</h2>
+            <div class="card portfolio-exp-card">
+                <div class="exp-header">
+                    <h3>Data Analyst Trainee</h3>
+                    <span class="exp-company">MedTourEasy</span>
+                    <span class="exp-date">Sept 2025 – Nov 2025</span>
+                </div>
+                <ul class="exp-list">
+                    <li>Delivered data cleaning, visual reporting, and capstone analysis workflows under structured mentorship.</li>
+                    <li>Assisted in building analytical datasets and validating data quality for downstream modeling and metrics computation.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="portfolio-section portfolio-section-alt">
+        <div class="container">
+            <h2 class="portfolio-section-title">Projects</h2>
+            <div class="projects-grid">
+                <div class="card portfolio-project-card">
+                    <div class="project-header">
+                        <h3>SaaS Subscription & Churn Analytics</h3>
+                        <div class="project-tech"><span class="tech-tag">SQL</span><span class="tech-tag">Python</span><span class="tech-tag">Power BI</span><span class="tech-tag">Tableau</span><span class="tech-tag">Snowflake</span></div>
+                    </div>
+                    <ul class="project-list">
+                        <li>Analyzed subscription, usage, and billing datasets to identify churn drivers, revenue leakage, and retention opportunities.</li>
+                        <li>Engineered customer lifecycle indicators (frequency, tenure, payment behavior, login patterns) for churn risk segmentation with Pydantic for data validation.</li>
+                        <li>Built KPI dashboards tracking churn rate, cohort retention, MRR, ARPU, CLV, and net revenue retention.</li>
+                        <li>Integrated SQL-based data transformation workflows with BI reporting and stakeholder communication.</li>
+                    </ul>
+                </div>
+                <div class="card portfolio-project-card">
+                    <div class="project-header">
+                        <h3>AWS Cloud Cost & Usage Analytics</h3>
+                        <div class="project-tech"><span class="tech-tag">AWS</span><span class="tech-tag">Python</span><span class="tech-tag">Excel</span></div>
+                    </div>
+                    <ul class="project-list">
+                        <li>Analyzed AWS cost and usage datasets to identify high-cost services and inefficiencies.</li>
+                        <li>Aggregated billing data in S3 and structured datasets for exploratory analysis and optimization insights.</li>
+                        <li>Generated cost attribution reporting and early-stage recommendations for spend optimization.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="portfolio-section">
+        <div class="container">
+            <h2 class="portfolio-section-title">Education & Certifications</h2>
+            <div class="edu-certs-grid">
+                <div class="card portfolio-edu-card">
+                    <h3>Bachelor of Engineering (B.E.)</h3>
+                    <p class="edu-field">Computer Science</p>
+                    <p class="edu-school">Alpha College of Engineering</p>
+                    <p class="edu-year">2022 – 2026</p>
+                </div>
+                <div class="card portfolio-cert-card">
+                    <h3>Certifications</h3>
+                    <ul class="cert-list">
+                        <li>ETL Fundamentals — SQL + Python pipeline concepts</li>
+                        <li>SEBI Investor Awareness — financial literacy, risk awareness, investor protections</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="portfolio-section portfolio-contact">
+        <div class="container">
+            <h2 class="portfolio-section-title">Let's Connect</h2>
+            <div class="contact-grid">
+                <a href="mailto:pkanalyst234@gmail.com" class="card contact-card">
+                    <span class="contact-icon">✉️</span>
+                    <h3>Email</h3>
+                    <p>pkanalyst234@gmail.com</p>
+                </a>
+                <a href="tel:+918015266104" class="card contact-card">
+                    <span class="contact-icon">📱</span>
+                    <h3>Phone</h3>
+                    <p>+91 8015266104</p>
+                </a>
+                <a href="https://www.linkedin.com/in/" target="_blank" rel="noopener" class="card contact-card">
+                    <span class="contact-icon">💼</span>
+                    <h3>LinkedIn</h3>
+                    <p>Connect with me</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="portfolio-footer">
+        <div class="container"><p>© 2026 Prabakaran. Data Analyst Portfolio.</p></div>
+    </footer>
+
+    <script>
+(function() {
+    var hamburger = document.querySelector('.hamburger');
+    var navMenu = document.querySelector('.nav-menu');
+    if (hamburger && navMenu) {
+        hamburger.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+        document.querySelectorAll('.nav-menu a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+    }
+    document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+        anchor.addEventListener('click', function(e) {
+            var href = this.getAttribute('href');
+            if (href === '#') return;
+            e.preventDefault();
+            var target = document.querySelector(href);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+    var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.skill-card, .portfolio-project-card, .portfolio-exp-card, .portfolio-edu-card, .portfolio-cert-card, .contact-card').forEach(function(el) {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.5s ease-out, transform 0.5s ease-out';
+        observer.observe(el);
+    });
+    var navbar = document.querySelector('.navbar');
+    if (navbar) {
+        window.addEventListener('scroll', function() {
+            navbar.style.boxShadow = window.scrollY > 50 ? '0 4px 20px rgba(0,0,0,0.15)' : 'none';
+        });
+    }
+})();
+    </script>
+</body>
+</html>
